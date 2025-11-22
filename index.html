@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Villhize Store — Jasa Joki Honkai: Star Rail</title>
+
+  <!-- Font (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0d0d0d;
+      --card: #0f1724;
+      --muted: #9aa3b2;
+      --accent1: #7c4dff;   /* ungu */
+      --accent2: #3dd1ff;   /* biru */
+      --price: #ffe900;     /* kuning cerah */
+      --glass: rgba(255,255,255,0.04);
+      --radius: 22px;
+      --max-width: 520px;
+    }
+
+    /* Reset + base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, var(--bg) 0%, #070707 100%);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      justify-content:center;
+      padding:18px 12px 36px;
+    }
+
+    .app{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    /* Top image hero */
+    .hero{
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .hero .char-wrap{
+      width:100%;
+      border-radius:20px;
+      overflow:hidden;
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding-top:12px;
+    }
+    .hero img{
+      width:62%;
+      max-width:320px;
+      transform:translateY(0);
+      filter: drop-shadow(0 18px 40px rgba(63,15,128,0.55));
+      -webkit-filter: drop-shadow(0 18px 40px rgba(63,15,128,0.55));
+    }
+
+    /* Header */
+    header{
+      text-align:left;
+      margin-bottom:12px;
+    }
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.2px;
+      font-weight:800;
+      color:#fff;
+      text-shadow: 0 6px 18px rgba(124,77,255,0.18);
+    }
+    p.lead{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Cards vertical stack */
+    .stack{display:flex;flex-direction:column;gap:14px}
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:14px;
+      box-shadow:
+        0 6px 20px rgba(2,6,23,0.6),
+        0 0 26px rgba(124,77,255,0.06),
+        0 0 10px rgba(61,209,255,0.02) inset;
+      border: 1px solid rgba(255,255,255,0.03);
+      transition: transform .18s ease, box-shadow .18s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:hover{
+      transform: translateY(-6px);
+      box-shadow:
+        0 18px 40px rgba(2,6,23,0.75),
+        0 0 48px rgba(124,77,255,0.18),
+        0 0 24px rgba(61,209,255,0.06) inset;
+    }
+
+    .card__header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:8px;
+    }
+    .card__title{
+      font-size:16px;
+      font-weight:700;
+      color:#fff;
+      text-shadow: 0 6px 18px rgba(124,77,255,0.22);
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .card__icon{
+      width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+      background: linear-gradient(135deg, rgba(124,77,255,0.18), rgba(61,209,255,0.08));
+      box-shadow: 0 6px 18px rgba(124,77,255,0.12);
+      font-size:18px;
+    }
+
+    /* Price list rows */
+    .list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .row .label{font-size:14px;color:#dbe7ff}
+    .row .desc{font-size:12px;color:var(--muted);margin-top:4px}
+    .row .price{font-weight:800;color:var(--price);text-shadow: 0 6px 18px rgba(0,0,0,0.55);}
+
+    /* Small text under title */
+    .muted{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* Payment card special */
+    .payment-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .pill{
+      padding:8px 10px;border-radius:12px;background:linear-gradient(90deg, rgba(124,77,255,0.08), rgba(61,209,255,0.04));
+      font-weight:700;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,0.03)
+    }
+
+    /* Form */
+    form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input[type="text"], input[type="email"], select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:transparent;color:#fff;
+      outline:none;
+    }
+    button.cta{
+      padding:12px;border-radius:12px;border:0;font-weight:800;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#05060a;
+      box-shadow: 0 10px 30px rgba(124,77,255,0.16);
+      cursor:pointer;
+    }
+
+    /* Footer nav (optional small nav similar tiktok) */
+    .bottom-nav{
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 6px;
+      margin-top:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .nav-item{font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px}
+    .nav-item .dot{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.02);display:inline-flex;align-items:center;justify-content:center}
+
+    /* Responsive adjustments */
+    @media(min-width:720px){
+      body{padding:28px}
+      .hero img{width:48%;}
+      h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="main">
+    <!-- Hero image + header -->
+    <div class="hero" aria-hidden="false">
+      <div class="char-wrap">
+        <!-- image path provided by user -->
+        <img src="" 
+     alt="" 
+     class="">
+      </div>
+    </div>
+
+    <header>
+      <h1>Villhize Store. Tempat Joki Game Murah Dan Amanah</h1>
+      <p class="lead">Jasa Joki Honkai Star Rail | Cepat • Aman • Terpercaya</p>
+    </header>
+
+    <section class="stack" aria-label="Daftar layanan dan harga">
+
+      <!-- Paket Trailblazer -->
+      <article class="card" aria-labelledby="trail-title">
+        <div class="card__header">
+          <div class="card__icon" aria-hidden="true">🌙</div>
+          <div>
+            <div id="trail-title" class="card__title">Paket Trailblazer</div>
+            <div class="muted">Rawat akun & paket harian/mingguan/bulanan</div>
+          </div>
+        </div>
+
+        <div class="list" role="list">
+          <div class="row" role="listitem">
+            <div>
+              <div class="label">Paket Harian</div>
+              <div class="desc">Rawat akun setiap hari</div>
+            </div>
+            <div class="price">Rp 2.500</div>
+          </div>
+
+          <div class="row" role="listitem">
+            <div>
+              <div class="label">Paket Mingguan</div>
+              <div class="desc">Layanan mingguan lengkap</div>
+            </div>
+            <div class="price">Rp 15.000</div>
+          </div>
+
+          <div class="row" role="listitem">
+            <div>
+              <div class="label">Paket Bulanan</div>
+              <div class="desc">Perawatan lengkap selama sebulan</div>
+            </div>
+            <div class="price">Rp 65.000</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Quest -->
+      <article class="card" aria-labelledby="quest-title">
+        <div class="card__header">
+          <div class="card__icon" aria-hidden="true">⭐</div>
+          <div>
+            <div id="quest-title" class="card__title">Quest</div>
+            <div class="muted">Berbagai jenis quest & patch</div>
+          </div>
+        </div>
+
+        <div class="list">
+          <div class="row">
+            <div>
+              <div class="label">Trailblaze Quest</div>
+              <div class="desc">Per patch</div>
+            </div>
+            <div class="price">Rp 25.000 / Patch</div>
+          </div>
+
+          <div class="row">
+            <div>
+              <div class="label">Side Quest</div>
+              <div class="desc">Per quest</div>
+            </div>
+            <div class="price">Rp 3.000</div>
+          </div>
+
+          <div class="row">
+            <div>
+              <div class="label">Continues Quest</div>
+              <div class="desc">Full run continuous</div>
+            </div>
+            <div class="price">Rp 20.000 Full</div>
+          </div>
+
+          <div class="row">
+            <div>
+              <div class="label">Companion Quest</div>
+              <div class="desc">Quest companion khusus</div>
+            </div>
+            <div class="price">Rp 8.000</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Eksplore -->
+      <article class="card" aria-labelledby="explore-title">
+        <div class="card__header">
+          <div class="card__icon" aria-hidden="true">🧭</div>
+          <div>
+            <div id="explore-title" class="card__title">Eksplore</div>
+            <div class="muted">Chest, puzzle, item dan paket chat only</div>
+          </div>
+        </div>
+
+        <div class="list">
+          <div class="row">
+            <div class="label">Basic Chest</div>
+            <div class="price">Rp 500</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Puzzle</div>
+            <div class="price">Rp 1.000</div>
+          </div>
+
+          <div class="row">
+            <div>
+              <div class="label">Item (origami birds / nimfa)</div>
+              <div class="desc">Per paket 10 item</div>
+            </div>
+            <div class="price">Rp 5.000 / 10 item</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Paket 100%</div>
+            <div class="price">Chat Only</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Building Char -->
+      <article class="card" aria-labelledby="build-title">
+        <div class="card__header">
+          <div class="card__icon" aria-hidden="true">⚙️</div>
+          <div>
+            <div id="build-title" class="card__title">Building Char</div>
+            <div class="muted">Leveling, weapon, relic, trace</div>
+          </div>
+        </div>
+
+        <div class="list">
+          <div class="row">
+            <div class="label">Leveling Char</div>
+            <div class="price">Rp 10.000 - 50.000</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Weapon Char</div>
+            <div class="price">Rp 5.000 - 35.000</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Relic</div>
+            <div class="price">Rp 25.000</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Trace</div>
+            <div class="price">Rp 10.000 - 25.000</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Event -->
+      <article class="card" aria-labelledby="event-title">
+        <div class="card__header">
+          <div class="card__icon" aria-hidden="true">🎉</div>
+          <div>
+            <div id="event-title" class="card__title">Event</div>
+            <div class="muted">Big & mini event, nostalgia chat only</div>
+          </div>
+        </div>
+
+        <div class="list">
+          <div class="row">
+            <div class="label">Big Event</div>
+            <div class="price">Rp 20.000 - 55.000</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Mini Event</div>
+            <div class="price">Rp 10.000 - 15.000</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Event Nostalgia</div>
+            <div class="price">Chat Only</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lainnya -->
+      <article class="card" aria-labelledby="other-title">
+        <div class="card__header">
+          <div class="card__icon" aria-hidden="true">📦</div>
+          <div>
+            <div id="other-title" class="card__title">Lainnya</div>
+            <div class="muted">Beberapa layanan tambahan</div>
+          </div>
+        </div>
+
+        <div class="list">
+          <div class="row"><div class="label">Swarm</div><div class="price">Chat Only</div></div>
+          <div class="row"><div class="label">Gold And Gear</div><div class="price">Chat Only</div></div>
+          <div class="row"><div class="label">Divergent Universe</div><div class="price">Chat Only</div></div>
+          <div class="row"><div class="label">Unknown</div><div class="price">Chat Only</div></div>
+          <div class="row"><div class="label">Simulated Universe</div><div class="price">Chat Only</div></div>
+          <div class="row"><div class="label">Currency Wars</div><div class="price">Chat Only</div></div>
+        </div>
+      </article>
+
+      <!-- Payment -->
+      <article class="card" aria-labelledby="pay-title">
+        <div class="card__header">
+          <div class="card__icon" aria-hidden="true">💳</div>
+          <div>
+            <div id="pay-title" class="card__title">Format Pembayaran</div>
+            <div class="muted">Metode: DANA, GoPay, QRIS — Warna accent ungu-neon</div>
+          </div>
+        </div>
+
+        <div class="payment-grid" role="list">
+          <div class="pill">DANA</div>
+          <div class="pill">GoPay</div>
+          <div class="pill">QRIS (All Payment)</div>
+        </div>
+
+        <p class="muted" style="margin-top:10px">Format wajib: <strong>Akan diberikan Oleh Admin</strong></p>
+      </article>
+
+      <!-- Order form -->
+      <article class="card" aria-labelledby="order-title">
+        <div class="card__header">
+          <div class="card__icon" aria-hidden="true">✉️</div>
+          <div>
+            <div id="order-title" class="card__title">Form Pemesanan</div>
+            <div class="muted">Isi data, pilih layanan, lalu kirim bukti pembayaran</div>
+          </div>
+        </div>
+
+        <form id="orderForm" onsubmit="return handleSubmit(event)">
+          <div>
+            <label for="name">Nama Pemesan</label>
+            <input id="name" name="name" type="text" placeholder="Nama lengkap" required>
+          </div>
+
+          <div>
+            <label for="gameId">Game ID</label>
+            <input id="gameId" name="gameId" type="text" placeholder="Contoh: 12345678" required>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <div style="flex:1">
+              <label for="server">Server / Region</label>
+              <input id="server" name="server" type="text" placeholder="Asia / Europe / NA" required>
+            </div>
+            <div style="flex:1">
+              <label for="payment">Metode Pembayaran</label>
+              <select id="payment" name="payment" required>
+                <option value="dana">DANA</option>
+                <option value="gopay">GoPay</option>
+                <option value="qris">QRIS (All Payment)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="service">Pilih Layanan</label>
+            <select id="service" name="service" required>
+              <option value="trail-daily">Paket Harian</option>
+              <option value="trail-week">Paket Mingguan</option>
+              <option value="trail-month">Paket Bulanan</option>
+              <option value="trail-quest">Trailblaze Quest</option>
+              <option value="side-quest">Side Quest</option>
+              <option value="continues">Continues Quest</option>
+              <option value="companion">Companion Quest</option>
+              <option value="explore">Eksplore</option>
+              <option value="building">Building Char</option>
+              <option value="event">Event</option>
+              <option value="other">Lainnya</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="note">Catatan / Format Pembayaran (wajib)</label>
+            <textarea id="note" name="note" rows="3" placeholder="Tulis: Nama | GameID | Layanan yang dipilih" required></textarea>
+          </div>
+
+          <div>
+            <label for="proof">Unggah Bukti Pembayaran (opsional)</label>
+            <input id="proof" name="proof" type="file" accept="image/*">
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button class="cta" type="submit">Kirim Pesanan</button>
+            <button type="button" class="cta" style="background:rgba(255,255,255,0.06);color:#fff;box-shadow:none" onclick="window.open('https://wa.me/6280000000000','_blank')">Chat Admin</button>
+          </div>
+
+          <p class="muted" style="margin-top:8px">Dengan mengirim formulir ini, admin akan memverifikasi pesanan dan menghubungi untuk instruksi pembayaran.</p>
+        </form>
+      </article>
+
+    </section>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const gid = document.getElementById('gameId').value.trim();
+      const service = document.getElementById('service').value;
+      if(!name || !gid){ alert('Isi Nama dan Game ID terlebih dahulu.'); return false; }
+
+      // Simulate submit - in real use, replace with fetch/ajax to backend
+      alert('Terima kasih, '+name+'! Pesanan "'+service+'" (GameID: '+gid+') telah diterima. Admin akan menghubungi anda untuk format pembayaran.');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
+ </form>
+    </section>
+
+    <section style="margin-top:18px" class="hero-card">
+      <h3>FAQ singkat</h3>
+      <div style="margin-top:8px">
+        <strong>Q:</strong> Apakah aman memberikan akses akun?
+        <p style="margin:6px 0;color:var(--muted)">A: Akun dijamin aman selama proses pengerjaan. Data akun tidak akan disalahgunakan dan hanya akan digunakan untuk progres login. Tapi untuk lebih amannya kami menyarakan untuk menyerahkan data akun login via Hoyo</p>
+
+        <strong>Q:</strong> Berapa lama prosesnya?
+        <p style="margin:6px 0;color:var(--muted)">A: Waktu bergantung layanan dan jenis jokian yang dipesan — mulai dari beberapa jam hingga 2x24 jam untuk layanan biasa. Estimasi akan dikonfirmasi setelah pembayaran.dan boleh konsultasi pada admin untuk menanyakan progres akun</p>
+
+        <strong>Q:</strong> Apakah bisa melakukan Refund?
+        <p style="margin:6px 0;color:var(--muted)">A: Refund akan diproses sesuai kebijakan jika layanan tidak terpenuhi karena kesalahan internal kami. Syarat & ketentuan berlaku.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const gameId = document.getElementById('gameId').value;
+      const service = document.getElementById('service').value;
+      alert('Terima kasih, '+name+'! Pesanan untuk '+service+' (Game ID: '+gameId+') telah diterima. Kami akan menghubungi Anda lewat WhatsApp/Email untuk instruksi pembayaran.');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
